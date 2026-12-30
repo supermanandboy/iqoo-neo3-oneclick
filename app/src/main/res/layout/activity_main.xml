@@ -1,0 +1,293 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_root"
+    android:fitsSystemWindows="true"
+    android:orientation="vertical"
+    android:paddingLeft="16dp"
+    android:paddingTop="14dp"
+    android:paddingRight="16dp"
+    android:paddingBottom="10dp">
+
+    <!-- 顶部标题 -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/title"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:fontFamily="sans-serif"
+            android:letterSpacing="0.02"
+            android:text="iQOO neo3一键提权"
+            android:textColor="@color/text_primary"
+            android:textSize="21sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/clock"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="monospace"
+            android:text="--:--:--"
+            android:textColor="#7E9BC0"
+            android:textSize="13sp" />
+    </LinearLayout>
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="3dp"
+        android:text="GhostLock root5 → SukiSU LKM · iQOO Neo3 (PD1981)"
+        android:textColor="@color/text_muted"
+        android:textSize="11sp" />
+
+    <!-- 进度卡片 -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:background="@drawable/card"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <View
+                android:id="@+id/statusDot"
+                android:layout_width="9dp"
+                android:layout_height="9dp"
+                android:background="@drawable/dot_offline" />
+
+            <TextView
+                android:id="@+id/shizukuStatus"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="8dp"
+                android:layout_weight="1"
+                android:text="Shizuku：检测中…"
+                android:textColor="#B9CCE6"
+                android:textSize="13sp" />
+
+            <TextView
+                android:id="@+id/stepPct"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="sans-serif-medium"
+                android:text="0%"
+                android:textColor="@color/accent_light"
+                android:textSize="20sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/stepTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:text="准备就绪"
+            android:textColor="@color/text_primary"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+
+        <ProgressBar
+            android:id="@+id/progressBar"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="match_parent"
+            android:layout_height="10dp"
+            android:layout_marginTop="12dp"
+            android:max="100"
+            android:maxHeight="10dp"
+            android:minHeight="10dp"
+            android:progress="0"
+            android:progressDrawable="@drawable/progress" />
+
+        <TextView
+            android:id="@+id/stepDetail"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="9dp"
+            android:lineSpacingMultiplier="1.15"
+            android:text="点击「一键提权」开始；也可只取 root"
+            android:textColor="@color/text_secondary"
+            android:textSize="11sp" />
+    </LinearLayout>
+
+    <!-- 一键按钮 -->
+    <Button
+        android:id="@+id/bAll"
+        style="@style/MainButton"
+        android:layout_marginTop="12dp"
+        android:background="@drawable/btn_primary"
+        android:text="⚡ 一键提权（取 root + 加载 KSU）"
+        android:textColor="@color/btn_text_primary" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:orientation="horizontal">
+
+        <Button
+            android:id="@+id/bRoot"
+            style="@style/MainButton"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:background="@drawable/btn_secondary"
+            android:text="只取 root"
+            android:textColor="@color/btn_text_secondary"
+            android:textSize="14sp" />
+
+        <Button
+            android:id="@+id/bAuth"
+            style="@style/MainButton"
+            android:layout_width="0dp"
+            android:layout_marginLeft="8dp"
+            android:layout_weight="1"
+            android:background="@drawable/btn_secondary"
+            android:text="Shizuku 授权"
+            android:textColor="@color/btn_text_secondary"
+            android:textSize="14sp" />
+    </LinearLayout>
+
+    <!-- 功能按钮第一排 -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:orientation="horizontal">
+
+        <Button
+            android:id="@+id/bStatus"
+            style="@style/ChipButton"
+            android:text="状态" />
+
+        <Button
+            android:id="@+id/bMgr"
+            style="@style/ChipButton"
+            android:layout_marginLeft="6dp"
+            android:text="换管理器" />
+
+        <Button
+            android:id="@+id/bDiag"
+            style="@style/ChipButton"
+            android:layout_marginLeft="6dp"
+            android:text="诊断" />
+
+        <Button
+            android:id="@+id/bSet"
+            style="@style/ChipButton"
+            android:layout_marginLeft="6dp"
+            android:text="设置" />
+    </LinearLayout>
+
+    <!-- 功能按钮第二排 -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:orientation="horizontal">
+
+        <Button
+            android:id="@+id/bProbe"
+            style="@style/ChipButton"
+            android:text="管理器自检" />
+
+        <Button
+            android:id="@+id/bGrant"
+            style="@style/ChipButton"
+            android:layout_marginLeft="6dp"
+            android:text="授权" />
+
+        <Button
+            android:id="@+id/bShare"
+            style="@style/ChipButton"
+            android:layout_marginLeft="6dp"
+            android:text="分享日志" />
+
+        <Button
+            android:id="@+id/bClear"
+            style="@style/ChipButton"
+            android:layout_marginLeft="6dp"
+            android:text="清空日志" />
+    </LinearLayout>
+
+    <!-- 日志卡片 -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="10dp"
+        android:layout_weight="1"
+        android:background="@drawable/card_log"
+        android:orientation="vertical"
+        android:paddingLeft="13dp"
+        android:paddingTop="10dp"
+        android:paddingRight="13dp"
+        android:paddingBottom="10dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="运行日志"
+                android:textColor="#9DB6D9"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="保存到 Download/iQOO neo3一键提权"
+                android:textColor="@color/text_muted"
+                android:textSize="10sp" />
+        </LinearLayout>
+
+        <ScrollView
+            android:id="@+id/scroll"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_marginTop="8dp"
+            android:layout_weight="1"
+            android:fadeScrollbars="false"
+            android:scrollbarSize="3dp"
+            android:scrollbarStyle="insideOverlay"
+            android:scrollbarThumbVertical="@android:color/transparent">
+
+            <TextView
+                android:id="@+id/logView"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="monospace"
+                android:lineSpacingMultiplier="1.12"
+                android:text=""
+                android:textColor="@color/log_text"
+                android:textIsSelectable="true"
+                android:textSize="11sp" />
+        </ScrollView>
+    </LinearLayout>
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:gravity="center"
+        android:text="一次开机只跑一次 exploit · root 重启失效 · 先完成 Shizuku 授权"
+        android:textColor="@color/text_muted"
+        android:textSize="10sp" />
+</LinearLayout>
